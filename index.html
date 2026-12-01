@@ -147,9 +147,9 @@ li { text-wrap: pretty; }
   background: rgba(255,255,255,.98);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 102px; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 100px; }
 .brand { display: block; flex: none; }
-.brand img { height: 98px; width: auto; }
+.brand img { height: 82px; width: auto; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
 .nav a {
   display: block; padding: 10px 14px;
@@ -179,7 +179,7 @@ li { text-wrap: pretty; }
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(10,26,49,.96) 0%, rgba(10,26,49,.88) 42%, rgba(10,26,49,.55) 100%);
+    linear-gradient(90deg, rgba(10,26,49,.96) 0%, rgba(10,26,49,.88) 34%, rgba(10,26,49,.55) 80%, rgba(10,26,49,.55) 100%);
 }
 .hero .wrap { position: relative; }
 .hero-copy { padding: clamp(88px, 12vw, 168px) 0 clamp(88px, 12vw, 168px); max-width: none; }
@@ -400,8 +400,8 @@ li { text-wrap: pretty; }
     var(--city) center / cover scroll; background-color: var(--navy-deep); }
 }
 @media (max-width: 600px) {
-  .site-header .wrap { min-height: 78px; }
-  .brand img { height: 70px; }
+  .site-header .wrap { min-height: 76px; }
+  .brand img { height: 58px; }
   .features { grid-template-columns: 1fr; }
   .feature { min-height: 0; flex-direction: row; align-items: center; gap: 18px; padding: 22px 20px; }
   .feature svg { margin: 0; padding: 0; width: 28px; height: 28px; flex: none; }
@@ -412,8 +412,8 @@ li { text-wrap: pretty; }
   .footer-brand img { height: auto; width: 100%; max-width: 340px; }
   br.br-desk { display: none; }
 }
-section[id] { scroll-margin-top: 102px; }
-@media (max-width: 600px) { section[id] { scroll-margin-top: 78px; } }
+section[id] { scroll-margin-top: 100px; }
+@media (max-width: 600px) { section[id] { scroll-margin-top: 76px; } }
 </style>
 </head>
 <body id="top">
@@ -421,7 +421,7 @@ section[id] { scroll-margin-top: 102px; }
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#home"><img src="images/logo.png" alt="National Seniors Coalition, Inc. — Retiree Medical Solutions" width="196" height="98"></a>
+    <a class="brand" href="#home"><img src="images/logo.png" alt="National Seniors Coalition, Inc. — Retiree Medical Solutions" width="164" height="82"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
