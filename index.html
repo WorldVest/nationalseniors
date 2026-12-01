@@ -9,772 +9,406 @@
 <link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================
    National Seniors Coalition, Inc. — site styles
-   To change the brand colors, edit the variables just below.
+   BRAND COLORS: change a hex code below and it updates everywhere.
    ========================================================== */
 :root {
-  /* Colors taken from the NSC logo, plus a gold accent */
-  --navy: #102848;        /* primary brand color (logo navy) */
-  --navy-deep: #0a1a31;   /* footer / dark sections */
-  --blue: #204878;        /* links (logo blue) */
-  --red: #c41e24;         /* accent lines, labels, icons (logo red) */
+  --navy: #102848;        /* main brand color (logo navy) */
+  --navy-deep: #0a1a31;   /* darkest sections, contact, footer */
+  --blue: #204878;        /* secondary blue (logo blue) */
+  --red: #c41e24;         /* accent lines and markers (logo red) */
   --gold: #c9a14a;        /* buttons / calls to action */
-  --gold-dark: #b38a35;   /* gold button hover */
   --gold-light: #dcbd78;  /* gold text on dark backgrounds */
-  --ink: #1d2433;         /* body text */
-  --muted: #5b6577;       /* secondary text */
-  --line: #e2e6ec;        /* borders */
+
+  --ink: #13203a;         /* body text on white */
+  --muted: #4b586d;       /* secondary text on white */
+  --line: #d8dfe9;        /* hairlines on white */
+  --mist: #eef2f7;        /* light grey-blue sections */
   --paper: #ffffff;
-  --mist: #f4f6f9;        /* light section background */
+  --on-dark: #d4dcea;     /* body text on navy */
+  --on-dark-muted: #9fb0c9;
+  --line-dark: rgba(255,255,255,.15);
 
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  --wrap: 1160px;
-  --radius: 6px;
+  --wrap: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(72px, 9vw, 128px);
 }
 
+/* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: 1.125rem;          /* 18px on phones */
+  line-height: 1.65;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 900px) {
+  html { font-size: 110%; }       /* scales all text and titles together */
+  body { font-size: 1.25rem; }    /* = 22px on computers */
+}
+
 img { max-width: 100%; display: block; }
-a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a { color: var(--blue); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 a:hover { color: var(--navy); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 h1, h2, h3, h4 {
   font-family: var(--serif);
+  font-weight: 600;
   color: var(--navy);
-  line-height: 1.2;
-  font-weight: 600;
-  margin: 0 0 .6em;
-  letter-spacing: -0.01em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 .5em;
+  text-wrap: balance;
 }
-h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
-h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
-h3 { font-size: 1.35rem; }
-h4 { font-size: 1.1rem; }
-p { margin: 0 0 1.1em; }
+h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+h3 { font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.2; }
+h4 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0 0 1.1em; max-width: 66ch; text-wrap: pretty; }
+li { text-wrap: pretty; }
+.nw { white-space: nowrap; }
+.lead { font-size: 1.15em; line-height: 1.55; color: var(--ink); }
 
-.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
-.eyebrow {
-  display: inline-block;
-  font-family: var(--sans);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 14px;
-}
-
-.skip-link {
-  position: absolute; left: -999px; top: 8px;
-  background: var(--navy); color: #fff; padding: 8px 14px; z-index: 100;
-}
+.skip-link { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 10px 16px; z-index: 100; }
 .skip-link:focus { left: 8px; }
 
-/* ---------- Top contact bar ---------- */
-.topbar {
-  background: var(--navy-deep);
-  color: #c9d3e3;
-  font-size: .85rem;
+/* Section label: short red bar + plain text */
+.kicker {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--sans); font-weight: 600; font-size: 1rem; letter-spacing: .01em;
+  color: var(--red); margin: 0 0 22px;
 }
-.topbar .wrap {
-  display: flex; justify-content: flex-end; gap: 28px;
-  padding-top: 8px; padding-bottom: 8px;
-}
-.topbar a { color: #c9d3e3; text-decoration: none; }
-.topbar a:hover { color: #fff; }
+.kicker::before { content: ""; width: 32px; height: 3px; background: currentColor; flex: none; }
 
-/* ---------- Header / navigation ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,.97);
-  border-bottom: 3px solid var(--blue);
-  backdrop-filter: saturate(140%) blur(6px);
-}
-.site-header .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  min-height: 78px; gap: 24px;
-}
-.brand {
-  display: flex; align-items: center; gap: 12px;
-  text-decoration: none; color: var(--navy);
-}
-.brand img { height: 56px; width: auto; }
-.brand-mark {
-  width: 44px; height: 44px; flex: none;
-  border-radius: 50%;
-  background: var(--navy); color: #fff;
-  display: grid; place-items: center;
-  font-family: var(--serif); font-weight: 600; font-size: 1rem; letter-spacing: .04em;
-}
-.brand-text { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.15; }
-.brand-text small {
-  display: block; font-family: var(--sans); font-weight: 500;
-  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-}
+/* ---------- Section backgrounds ---------- */
+.section { padding: var(--section) 0; }
+.bg-white { background: var(--paper); }
+.bg-mist  { background: var(--mist); }
+.bg-navy, .bg-deep { color: var(--on-dark); }
+.bg-navy  { background: var(--navy); }
+.bg-deep  { background: var(--navy-deep); }
+.bg-navy h2, .bg-navy h3, .bg-navy h4,
+.bg-deep h2, .bg-deep h3, .bg-deep h4 { color: #fff; }
+.bg-navy .kicker, .bg-deep .kicker { color: var(--gold-light); }
+.bg-navy .kicker::before, .bg-deep .kicker::before { background: var(--red); }
+.bg-navy .lead, .bg-deep .lead { color: #e6ecf5; }
 
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
-.nav a {
-  display: block; padding: 10px 14px;
-  color: var(--ink); text-decoration: none;
-  font-size: .95rem; font-weight: 500;
-  border-bottom: 2px solid transparent;
+/* Section opening: big title left, supporting text right */
+.head {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px clamp(32px, 6vw, 96px); align-items: start;
+  margin-bottom: clamp(48px, 6vw, 80px);
 }
-.nav a:hover { color: var(--navy); }
-.nav a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
-.nav .nav-cta a {
-  margin-left: 10px;
-  background: var(--navy); color: var(--gold-light); font-weight: 600;
-  border-radius: var(--radius); border: 1px solid var(--gold); padding: 10px 18px;
-}
-.nav .nav-cta a:hover { background: var(--blue); color: var(--gold-light); }
-
-.nav-toggle {
-  display: none;
-  background: none; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 8px 12px; font: inherit; font-size: .9rem; color: var(--navy); cursor: pointer;
-}
+.head h2 { margin: 0; }
+.head p { margin: 0; color: var(--muted); }
+.bg-navy .head p, .bg-deep .head p { color: var(--on-dark); }
+.head.solo { grid-template-columns: minmax(0, 1fr); }
+.head.solo h2 { max-width: 20ch; }
 
 /* ---------- Buttons ---------- */
 .btn {
-  display: inline-block;
-  padding: 13px 26px;
-  border-radius: var(--radius);
-  font-weight: 600; font-size: .95rem;
-  text-decoration: none;
-  transition: background .2s, color .2s, border-color .2s;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 14px 28px;
+  font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1.2;
+  text-decoration: none; border-radius: 2px; border: 1px solid transparent;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
-.btn-primary { background: var(--navy); color: var(--gold-light); border: 1px solid var(--gold); }
-.btn-primary:hover { background: var(--blue); color: var(--gold-light); }
-.btn-gold { background: var(--navy); color: var(--gold-light); border: 1px solid var(--gold); }
-.btn-gold:hover { background: var(--blue); color: var(--gold-light); }
-.btn-light { background: #fff; color: var(--navy); }
-.btn-light:hover { background: var(--mist); color: var(--navy); }
-.btn-outline { border: 1px solid rgba(255,255,255,.6); color: #fff; }
-.btn-outline:hover { background: rgba(255,255,255,.1); color: #fff; }
-.text-link { font-weight: 600; text-decoration: none; }
-.text-link::after { content: " \2192"; }
+.btn-gold { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy-deep); }
+.btn-ghost { color: #fff; border-color: rgba(255,255,255,.55); }
+.btn-ghost:hover { background: #fff; color: var(--navy); border-color: #fff; }
+.btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-navy:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn-line { color: var(--navy); border-color: var(--navy); }
+.btn-line:hover { background: var(--navy); color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
-/* ---------- Hero (home) ---------- */
-.hero {
-  position: relative;
-  color: #fff;
-  background: var(--navy-deep);
-  overflow: hidden;
+.go {
+  font-weight: 600; text-decoration: none; color: var(--navy);
+  border-bottom: 2px solid var(--red); padding-bottom: 3px;
 }
-.hero-media { position: absolute; inset: 0; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; }
-.hero-media::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(10,26,49,.93) 0%, rgba(10,26,49,.8) 45%, rgba(16,40,72,.3) 100%);
-}
-.hero .wrap { position: relative; padding-top: 120px; padding-bottom: 120px; }
-.hero-copy { max-width: 640px; }
-.hero h1 { color: #fff; }
-.hero .lead { font-size: 1.2rem; color: #dbe3ef; margin-bottom: 32px; }
-.hero .eyebrow { color: var(--gold-light); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.go:hover { color: var(--blue); }
 
-/* ---------- Page header (inner pages) ---------- */
-.page-head {
-  position: relative; color: #fff; background: var(--navy);
-  border-bottom: 4px solid var(--blue);
-}
-.page-head .page-head-media { position: absolute; inset: 0; }
-.page-head .page-head-media img { width: 100%; height: 100%; object-fit: cover; }
-.page-head .page-head-media::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(12,27,51,.92), rgba(12,27,51,.65));
-}
-.page-head .wrap { position: relative; padding-top: 88px; padding-bottom: 88px; }
-.page-head h1 { color: #fff; max-width: 760px; margin: 0; }
-.page-head .eyebrow { color: var(--gold-light); }
-
-/* ---------- Sections ---------- */
-.section { padding: 96px 0; }
-.section-tight { padding: 64px 0; }
-.section-mist { background: var(--mist); }
-.section-intro { max-width: 760px; margin-bottom: 48px; }
-.section-intro p { color: var(--muted); font-size: 1.08rem; }
-.center { text-align: center; margin-left: auto; margin-right: auto; }
-
-.split {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
-}
-.split.reverse > :first-child { order: 2; }
-.split-media img {
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  border-radius: var(--radius);
-}
-.split-media.tall img { aspect-ratio: 4 / 5; }
-
-/* Solution cards */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--red);
-  border-radius: var(--radius);
-  padding: 34px 30px;
-  display: flex; flex-direction: column;
-}
-.card p { color: var(--muted); flex: 1; }
-.card .num {
-  font-family: var(--serif); color: var(--red); font-size: .95rem; font-weight: 600;
-  margin-bottom: 10px;
-}
-
-/* Feature list (Why choose) */
-.features {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-}
-.feature {
-  padding: 30px 26px;
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  background: #fff;
-}
-.feature svg { width: 30px; height: 30px; stroke: var(--red); margin-bottom: 14px; }
-.feature h4 { margin: 0; font-size: 1.05rem; }
-.feature.cta-tile { background: var(--navy); }
-.feature.cta-tile h4 { color: var(--gold-light); }
-.feature.cta-tile a { color: var(--gold-light); font-weight: 600; text-decoration: none; font-size: .95rem; }
-
-/* Checklist */
-.checklist { list-style: none; padding: 0; margin: 0 0 1.4em; }
-.checklist li {
-  position: relative; padding: 12px 0 12px 34px;
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.98);
   border-bottom: 1px solid var(--line);
 }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 100px; }
+.brand { display: block; flex: none; }
+.brand img { height: 82px; width: auto; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
+.nav a {
+  display: block; padding: 10px 14px;
+  font-size: 1.02rem; font-weight: 500; color: var(--ink); text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--blue); }
+.nav a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--red); }
+.nav .nav-cta a {
+  margin-left: 12px; padding: 12px 22px; border: 0; border-radius: 2px;
+  background: var(--navy); color: #fff; font-weight: 600;
+}
+.nav .nav-cta a:hover, .nav .nav-cta a[aria-current="page"] { background: var(--blue); color: #fff; }
+.nav-toggle {
+  display: none; background: none; cursor: pointer;
+  border: 1px solid var(--navy); border-radius: 2px;
+  padding: 10px 18px; font: 600 1rem var(--sans); color: var(--navy);
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--navy-deep); color: #fff; overflow: hidden; }
+.hero-media {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center 40%;
+  background-attachment: fixed;
+}
+.hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10,26,49,.96) 0%, rgba(10,26,49,.88) 42%, rgba(10,26,49,.55) 100%);
+}
+.hero .wrap { position: relative; }
+.hero-copy { padding: clamp(88px, 12vw, 168px) 0 clamp(88px, 12vw, 168px); max-width: 1120px; }
+.hero .kicker { color: var(--gold-light); font-size: 1.1rem; }
+.hero .kicker::before { background: var(--red); }
+.hero h1 {
+  color: #fff; margin: 0 0 32px;
+  font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1.02; letter-spacing: -0.025em;
+}
+.hero h1 span { display: block; }
+.hero .hero-sub {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.4; color: #e3e9f3;
+  margin: 0; padding-left: 22px; border-left: 3px solid var(--gold);
+  max-width: 46ch; text-wrap: balance;
+}
+.hero .actions { margin-top: 44px; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span, .hero .hero-sub, .hero .actions { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 span:nth-child(2) { animation-delay: .08s; }
+  .hero .hero-sub { animation-delay: .2s; }
+  .hero .actions { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- Split layouts ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.split.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo.wide img { aspect-ratio: 4 / 3; }
+.photo { position: relative; }
+/* thin gold frame offset behind each photo */
+.photo img { box-shadow: 18px 18px 0 -1px var(--frame-bg, #fff), 18px 18px 0 0 var(--gold); }
+.bg-mist { --frame-bg: var(--mist); }
+.bg-navy { --frame-bg: var(--navy); }
+.bg-deep { --frame-bg: var(--navy-deep); }
+.photo figcaption { margin-top: 36px; font-size: .95rem; color: var(--muted); }
+.benefits .split { align-items: start; }
+.benefits .photo { position: sticky; top: 140px; }
+
+/* ---------- Problem statement ---------- */
+.problem h2 { max-width: 14ch; }
+
+/* ---------- Solutions ---------- */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line-dark); border: 1px solid var(--line-dark); }
+.path {
+  background: var(--navy); padding: clamp(36px, 4.5vw, 60px);
+  display: flex; flex-direction: column; min-height: 380px;
+  position: relative;
+}
+.path::before { content: ""; position: absolute; top: -1px; left: -1px; width: 96px; height: 4px; background: var(--gold); }
+.path .tag { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 600; line-height: 1; color: var(--gold-light); letter-spacing: -0.03em; margin-bottom: 28px; }
+.path h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+.path p { color: var(--on-dark); flex: 1; }
+.path .go { color: #fff; align-self: flex-start; margin-top: 12px; }
+.path .go:hover { color: var(--gold-light); }
+
+/* ---------- Pre-65 ---------- */
+.pre-intro { margin-bottom: clamp(56px, 7vw, 88px); }
+.pre-intro h2 { max-width: 16ch; }
+
+.components { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.component {
+  background: var(--mist);
+  border: 1px solid var(--line); border-top: 4px solid var(--navy);
+  padding: clamp(30px, 3.4vw, 48px);
+  box-shadow: 0 1px 0 rgba(16,40,72,.04), 0 18px 36px -24px rgba(16,40,72,.28);
+}
+.component h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem); margin-bottom: 22px;
+  padding-bottom: 20px; border-bottom: 1px solid #cdd6e3;
+}
+.component .ticks li { color: var(--ink); }
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { position: relative; padding-left: 26px; margin-bottom: 12px; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; background: var(--red); }
+.ticks li:last-child { margin-bottom: 0; }
+
+.captive {
+  margin-top: 28px; background: var(--navy); color: var(--on-dark);
+  padding: clamp(36px, 5vw, 64px); position: relative;
+}
+.captive::before { content: ""; position: absolute; top: 0; left: 0; width: 96px; height: 4px; background: var(--gold); }
+.captive h3 { color: #fff; margin-bottom: 32px; }
+.captive ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.captive li { border-top: 1px solid var(--line-dark); padding-top: 20px; font-size: 1.1rem; line-height: 1.55; color: #e3e9f3; }
+
+/* ---------- Post-65 ---------- */
+.doc {
+  display: block; position: relative; background: #fff; max-width: 460px; margin-left: auto;
+  box-shadow: 0 2px 0 var(--line), 0 30px 60px -20px rgba(10,26,49,.35);
+  text-decoration: none; color: var(--navy);
+  transition: transform .2s;
+}
+.doc:hover { transform: translateY(-4px); color: var(--navy); }
+.doc img { width: 100%; aspect-ratio: 935 / 1000; object-fit: cover; object-position: top; border-top: 4px solid var(--gold); }
+.doc-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; border-top: 1px solid var(--line); font-size: 1rem; font-weight: 600; }
+.doc-foot small { font-weight: 500; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Why choose us ---------- */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-dark); border-left: 1px solid var(--line-dark); }
+.feature { padding: 36px 30px 40px; border-right: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); min-height: 200px; display: flex; flex-direction: column; }
+.feature svg { width: 34px; height: 34px; stroke: var(--gold-light); margin-bottom: auto; padding-bottom: 28px; box-sizing: content-box; }
+.feature h4 { color: #fff; font-family: var(--sans); font-weight: 600; font-size: 1.15rem; margin: 0; letter-spacing: 0; }
+.feature.cta-tile { background: var(--gold); }
+.feature.cta-tile h4 { font-family: var(--serif); color: var(--navy-deep); font-size: 1.7rem; margin-bottom: auto; }
+.feature.cta-tile a { color: var(--navy-deep); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--navy-deep); align-self: flex-start; padding-bottom: 2px; margin-top: 28px; }
+.feature.cta-tile a:hover { color: var(--navy); }
+
+.benefits h3 { font-size: clamp(1.3rem, 1.8vw, 1.5rem); margin: 40px 0 8px; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li { position: relative; padding: 16px 0 16px 40px; border-bottom: 1px solid var(--line); font-size: 1.1rem; line-height: 1.5; }
 .checklist li::before {
-  content: ""; position: absolute; left: 4px; top: 21px;
-  width: 12px; height: 7px;
-  border-left: 2px solid var(--red); border-bottom: 2px solid var(--red);
-  transform: rotate(-45deg);
+  content: ""; position: absolute; left: 4px; top: 23px; width: 14px; height: 7px;
+  border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg);
 }
 .checklist li:last-child { border-bottom: 0; }
 
-/* Two-column text blocks */
-.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-.panel {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 36px;
-}
-.panel h3 { margin-bottom: .7em; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); }
+.duo > div { border-top: 4px solid var(--navy); padding-top: 32px; }
+.duo.on-dark > div { border-top-color: var(--gold); }
+.duo h3 { margin-bottom: 20px; }
+.duo h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+.bg-mist .duo p { color: var(--muted); }
+.bg-navy .duo p { color: var(--on-dark); }
 
-/* Quote / highlight band */
-.band {
-  background: var(--navy); color: #dbe3ef;
-  border-top: 4px solid var(--red);
-}
-.band .wrap {
-  display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  padding-top: 64px; padding-bottom: 64px;
-}
-.band h2 { color: #fff; margin: 0 0 8px; }
-.band p { margin: 0; }
-.band-actions { display: flex; gap: 14px; flex-wrap: wrap; flex: none; }
+/* ---------- About ---------- */
+.about-head h2 { max-width: 18ch; }
+.timeline { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1.45fr 1.1fr 1.2fr; row-gap: 32px; }
+.timeline li { position: relative; border-top: 2px solid var(--navy); padding: 26px 20px 0 0; font-size: .98rem; line-height: 1.45; color: var(--muted); }
+.timeline li::before { content: ""; position: absolute; top: -10px; left: 0; width: 14px; height: 14px; background: var(--gold); border: 3px solid var(--mist); border-radius: 50%; }
+.timeline strong { display: block; font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--navy); margin-bottom: 10px; letter-spacing: -0.02em; }
 
-/* President profile */
-.profile-name { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); font-weight: 600; margin: 0; }
-.profile-role { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
-.timeline { list-style: none; margin: 28px 0 0; padding: 0; border-left: 2px solid var(--line); }
-.timeline li { position: relative; padding: 0 0 18px 24px; }
-.timeline li::before {
-  content: ""; position: absolute; left: -7px; top: 8px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: #fff; border: 2px solid var(--gold);
-}
-.timeline strong { font-family: var(--serif); color: var(--navy); margin-right: 8px; }
-
-/* Plan page: steps & call box */
-.callbox {
-  border-top: 4px solid var(--red);
-  background: var(--navy); color: #dbe3ef; border-radius: var(--radius);
-  padding: 36px;
-}
-.callbox h3 { color: #fff; }
-.callbox ul { margin: 0 0 22px; padding-left: 20px; }
-.callbox .big-phone {
-  display: block; font-family: var(--serif); font-size: 2rem; color: #fff;
-  text-decoration: none; margin-top: 6px;
-}
-.callbox .big-phone { color: var(--gold-light); }
-.callbox .big-phone:hover { color: #fff; }
+/* ---------- Individual plans ---------- */
 .note {
-  border-left: 3px solid var(--red); background: var(--mist);
-  padding: 18px 22px; border-radius: 0 var(--radius) var(--radius) 0; margin: 24px 0;
+  margin-top: 32px; padding: 26px 28px;
+  background: rgba(255,255,255,.06); border-left: 4px solid var(--gold);
+  font-size: 1.1rem; line-height: 1.6; color: #e3e9f3; max-width: 66ch;
 }
-
-/* Detail lists (pre-65 page) */
-.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-.detail-grid .panel ul { padding-left: 20px; margin: 0; }
-.detail-grid .panel li { margin-bottom: 8px; }
-
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.contact-card {
-  border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 32px 28px; background: #fff;
+.callbox {
+  background: #fff; color: var(--ink); padding: clamp(32px, 4vw, 52px);
+  border-top: 4px solid var(--gold);
 }
-.contact-card svg { width: 28px; height: 28px; stroke: var(--red); margin-bottom: 16px; }
-.contact-card .label {
-  font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--muted); font-weight: 600; margin-bottom: 6px;
+.callbox h3 { color: var(--navy); margin-bottom: 24px; }
+.callbox ul { list-style: none; margin: 0 0 28px; padding: 0; }
+.callbox li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.callbox li::before {
+  content: ""; position: absolute; left: 3px; top: 23px; width: 13px; height: 7px;
+  border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg);
 }
-.contact-card a { font-family: var(--serif); font-size: 1.2rem; color: var(--navy); text-decoration: none; word-break: break-word; }
-.contact-card a:hover { color: var(--blue); text-decoration: underline; }
-.map-frame {
-  width: 100%; height: 420px; border: 0; border-radius: var(--radius);
-  filter: grayscale(.3);
-}
+.callbox p { margin-bottom: 18px; color: var(--muted); }
+.subsection { margin-top: clamp(80px, 9vw, 128px); padding-top: clamp(64px, 7vw, 96px); border-top: 1px solid var(--line-dark); }
+.bg-white .subsection, .bg-mist .subsection { border-top-color: var(--line); }
 
-/* ---------- Footer ---------- */
-.site-footer { border-top: 4px solid var(--blue); background: var(--navy-deep); color: #aab6c9; font-size: .95rem; }
-.footer-main {
-  display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px;
-  padding-top: 72px; padding-bottom: 56px;
-}
-.site-footer h4 {
-  color: #fff; font-family: var(--sans); font-size: .8rem;
-  letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px;
-}
-.site-footer a { color: #dbe3ef; text-decoration: none; }
-.site-footer a:hover { color: #fff; text-decoration: underline; }
-.site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer li { margin-bottom: 10px; }
-.footer-brand .brand-text { color: #fff; }
-.footer-brand .brand-text small { color: #8d9ab0; }
-.footer-brand .brand-mark { background: #fff; color: var(--navy); }
-.footer-brand p { margin-top: 18px; max-width: 360px; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); }
-.footer-bottom .wrap {
-  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  padding-top: 22px; padding-bottom: 22px; font-size: .85rem;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 1000px) {
-  .features { grid-template-columns: repeat(2, 1fr); }
-  .cards { grid-template-columns: 1fr; }
-  .footer-main { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 860px) {
-  .nav-toggle { display: block; }
-  .nav {
-    position: absolute; left: 0; right: 0; top: 100%;
-    background: #fff; border-bottom: 1px solid var(--line);
-    display: none;
-  }
-  .nav.open { display: block; }
-  .nav ul { flex-direction: column; align-items: stretch; padding: 8px 24px 20px; gap: 0; }
-  .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .nav a[aria-current="page"] { border-bottom-color: var(--line); color: var(--blue); }
-  .nav .nav-cta a { margin: 14px 0 0; text-align: center; }
-  .split, .cols-2, .detail-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-  .split.reverse > :first-child { order: 0; }
-  .band .wrap { flex-direction: column; align-items: flex-start; }
-  .section { padding: 72px 0; }
-  .hero .wrap { padding-top: 84px; padding-bottom: 84px; }
-  .topbar .wrap { justify-content: center; gap: 18px; flex-wrap: wrap; }
-  .topbar .hide-sm { display: none; }
-}
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .wrap { padding: 0 16px; }
-  .features { grid-template-columns: 1fr; }
-  .footer-main { grid-template-columns: 1fr; }
-  .panel, .callbox { padding: 26px; }
-  .brand-text small { display: none; }
-}
-
-/* ---------- One-page additions ---------- */
-section[id] { scroll-margin-top: 86px; }
-.section-head-dark { background: var(--navy); color: #dbe3ef; border-bottom: 4px solid var(--blue); }
-.section-head-dark .wrap { padding-top: 72px; padding-bottom: 72px; }
-.section-head-dark h2 { color: #fff; margin: 0; max-width: 760px; }
-.section-head-dark .eyebrow { color: var(--gold-light); }
-.more { margin-top: 32px; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: var(--radius); background: #fff; }
-.more summary {
-  cursor: pointer; list-style: none; padding: 22px 28px;
-  font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--navy);
-  display: flex; justify-content: space-between; align-items: center; gap: 16px;
-}
-.more summary::-webkit-details-marker { display: none; }
-.more summary::after { content: "+"; font-family: var(--sans); font-size: 1.5rem; color: var(--red); line-height: 1; }
-.more[open] summary::after { content: "\2212"; }
-.more-body { padding: 0 28px 32px; }
-.more-body > p { max-width: 820px; color: var(--muted); }
-.more-body .detail-grid .panel { background: var(--mist); border: 0; }
-.subhead { margin-top: 56px; }
-.footer-brand img { height: 50px; width: auto; background: #fff; padding: 6px 10px; border-radius: var(--radius); }
-
-/* ---------- More navy + gold ---------- */
-.section-navy { background: var(--navy); color: #dbe3ef; }
-.section-navy h2, .section-navy h3, .section-navy h4 { color: #fff; }
-.section-navy .eyebrow { color: var(--gold-light); }
-.section-navy p { color: #dbe3ef; }
-.section-navy .section-intro p { color: #c7d2e3; }
-.section-navy.gold-edge { border-top: 4px solid var(--blue); border-bottom: 4px solid var(--blue); }
-.section-navy .panel { background: #fff; border: 0; border-top: 3px solid var(--red); }
-.section-navy .panel h3 { color: var(--navy); }
-.section-navy .panel p { color: var(--ink); }
-
-/* gold rule under section titles */
-.rule::after {
-  content: ""; display: block; width: 56px; height: 3px;
-  background: var(--gold); margin-top: 18px;
-}
-.center .rule::after, .rule.center::after { margin-left: auto; margin-right: auto; }
-
-/* Solutions: navy cards */
-.solution-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.solution {
-  background: var(--navy); color: #dbe3ef;
-  border-top: 3px solid var(--red); border-radius: var(--radius);
-  padding: 36px 32px; display: flex; flex-direction: column;
-}
-.solution .num { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold-light); margin-bottom: 18px; }
-.solution h3 { color: #fff; }
-.solution p { color: #c7d2e3; flex: 1; margin-bottom: 0; }
-.solution .text-link { color: var(--gold-light); margin-top: 22px; }
-.solution .text-link:hover { color: #fff; }
-.solution.featured { background: var(--navy-deep); }
-
-/* Pre-65 details */
-.pre65-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.pre65-grid .panel ul { margin: 0; padding-left: 20px; }
-.pre65-grid .panel li { margin-bottom: 8px; }
-.pre65-grid .panel > p:first-child { font-weight: 600; color: var(--navy); }
-.panel.captive { grid-column: 1 / -1; background: var(--navy); border: 0; border-top: 3px solid var(--red); }
-.pre65-grid .panel.captive > p:first-child, .panel.captive li { color: var(--gold-light); }
-.panel.captive li::marker { color: var(--gold-light); }
-.panel.captive ul { columns: 3; column-gap: 32px; }
-.panel.captive li { break-inside: avoid; }
-.pre65-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; margin-bottom: 48px; }
-.pre65-intro img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
-
-/* Gold stat band */
-.gold-band { background: var(--gold); color: var(--navy-deep); }
-.gold-band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 40px; padding-bottom: 40px; flex-wrap: wrap; }
-.gold-band h3 { margin: 0; color: var(--navy-deep); font-size: 1.5rem; }
-.gold-band .btn { background: var(--navy); color: #fff; }
-.gold-band .btn:hover { background: var(--navy-deep); color: #fff; }
-
-.contact-card { border-top: 3px solid var(--red); }
-
-@media (max-width: 1000px) {
-  .solution-cards { grid-template-columns: 1fr; }
-  .panel.captive ul { columns: 1; }
-}
-@media (max-width: 860px) {
-  .pre65-grid, .pre65-intro { grid-template-columns: 1fr; gap: 28px; }
-}
-.footer-main.footer-two { grid-template-columns: 1fr auto; padding-top: 56px; padding-bottom: 44px; }
-.footer-two ul { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.footer-two li { margin: 0; }
-@media (max-width: 860px) { .footer-main.footer-two { grid-template-columns: 1fr; } }
-
-/* ---------- Contact + footer as one navy block ---------- */
-.contact-block .section-head-dark { border-bottom: 0; padding-bottom: 0; }
-.contact-block .section-head-dark .wrap { padding-bottom: 40px; }
-.contact-body { background: var(--navy); padding: 0 0 24px; }
-.contact-body .contact-card {
-  background: var(--blue); border: 0; border-top: 3px solid var(--red);
-}
-.contact-body .contact-card svg { stroke: #fff; }
-.contact-body .contact-card .label { color: #c7d2e3; }
-.contact-body .contact-card a { color: #fff; }
-.contact-body .contact-card a:hover { color: #fff; text-decoration: underline; }
-.site-footer.contact-footer { background: var(--navy); border-top: 0; }
-.contact-footer .footer-main { padding-top: 40px; }
-.contact-footer .footer-bottom { border-top: 0; }
-/* contact items: no boxes, just red accent line on navy */
-.contact-body .contact-card { background: transparent; border-radius: 0; padding: 28px 0 0; }
-/* contact: red line under each label */
-.contact-body .contact-card { border-top: 0; padding-top: 8px; }
-.contact-body .red-rule { display: block; height: 3px; background: var(--red); margin: 6px 0 16px; }
-
-/* Fixed (stay-still) Chicago background behind the top banner */
-.hero-media {
-  background-size: cover; background-position: center;
-  background-attachment: fixed;
-}
-@media (max-width: 1024px), (hover: none) {
-  /* phones/tablets don't support fixed backgrounds well — scroll normally there */
-  .hero-media { background-attachment: scroll; }
-}
-/* two solution cards */
-.solution-cards.two { grid-template-columns: 1fr 1fr; }
-.solution .num { font-size: 1rem; letter-spacing: .14em; text-transform: uppercase; font-family: var(--sans); font-weight: 600; }
-@media (max-width: 860px) { .solution-cards.two { grid-template-columns: 1fr; } }
-/* contact: red line under the phone / email / address */
-.contact-body .red-rule { margin: 14px 0 0; }
-.contact-body .contact-card .label { margin-bottom: 8px; }
-/* placeholder until the Post-65 document is added */
-.doc-slot {
-  aspect-ratio: 4 / 3; border: 2px dashed rgba(220,189,120,.6); border-radius: var(--radius);
-  display: grid; place-items: center; color: var(--gold-light); font-size: .95rem; letter-spacing: .04em;
-}
-/* keep the three red lines level */
-.contact-body .contact-card { display: flex; flex-direction: column; }
-.contact-body .red-rule { margin-top: auto; }
-.contact-body .contact-card a { margin-bottom: 14px; }
-/* Post-65 document preview */
-.doc-preview {
-  position: relative; display: block; max-width: 440px; margin-left: auto;
-  background: #fff; border-radius: var(--radius); overflow: hidden;
-  border-top: 3px solid var(--red);
-  box-shadow: 0 18px 40px rgba(0,0,0,.35);
-  transition: transform .2s;
-}
-.doc-preview:hover { transform: translateY(-4px); }
-.doc-preview img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: top; }
-.doc-tag {
-  position: absolute; right: 12px; bottom: 12px;
-  background: var(--navy); color: var(--gold-light); font-size: .78rem; font-weight: 600;
-  letter-spacing: .06em; padding: 6px 10px; border-radius: 4px;
-}
-@media (max-width: 860px) { .doc-preview { margin: 0 auto; } }
-
-/* =====================================================
-   Navy theme: no white sections. Sections alternate
-   between navy and a lighter navy.
-   ===================================================== */
-:root { --navy-light: #213f6b; --red-bright: #e2474c; }
-body { background: var(--navy-light); color: #dbe3ef; }
-h1, h2, h3, h4 { color: #fff; }
-a { color: var(--gold-light); }
-a:hover { color: #fff; }
-.eyebrow { color: var(--gold-light); }
-.section, .section-mist { background: var(--navy-light); }
-.section-navy { background: var(--navy); }
-.section-intro p { color: #c7d2e3; }
-.text-link { color: var(--gold-light); }
-
-/* header stays white so the logo reads clearly */
-.site-header .nav a { color: var(--ink); }
-.site-header .nav a:hover { color: var(--navy); }
-.site-header .nav .nav-cta a { color: var(--gold-light); }
-
-/* boxes take the opposite shade of the section they sit in */
-.panel, .section-navy .panel { border: 0; border-top: 3px solid var(--red); }
-.panel { background: var(--navy); }
-.section-navy .panel { background: var(--navy-light); }
-.panel h3, .section-navy .panel h3 { color: #fff; }
-.panel p, .section-navy .panel p { color: #dbe3ef; }
-.pre65-grid .panel > p:first-child { color: #fff; }
-.section-navy .panel.captive { background: var(--navy-deep); }
-
-.features { border-color: rgba(255,255,255,.14); }
-.feature { background: transparent; border-color: rgba(255,255,255,.14); }
-.feature h4 { color: #fff; }
-.feature svg { stroke: var(--red-bright); }
-.feature.cta-tile { background: var(--navy); }
-
-.checklist li { border-bottom-color: rgba(255,255,255,.14); }
-.checklist li::before { border-color: var(--red-bright); }
-.note { background: var(--navy); color: #dbe3ef; border-left-color: var(--red); }
-.solution { background: var(--navy); }
-
-/* contact: short red line right above Phone / Email / Office */
-.contact-body .contact-card .label {
-  align-self: flex-start;
-  border-top: 3px solid var(--red);
-  padding-top: 10px; margin-bottom: 10px;
-}
-
-/* gold (not red) lines on top of boxes; lighter "light navy" */
-:root { --navy-light: #2a4d7e; }
-.panel, .section-navy .panel, .solution, .callbox, .doc-preview,
-.panel.captive, .card, .contact-card { border-top-color: var(--gold); }
-.callbox p { color: #dbe3ef; }
-
-/* ---------- Section titles live inside their sections ---------- */
-.merged-head { margin-bottom: 56px; }
-.merged-head .section-title { font-size: clamp(2rem, 3.6vw, 2.8rem); max-width: 820px; margin: 0; }
-.merged-head .section-title::after {
-  content: ""; display: block; width: 72px; height: 3px; background: var(--gold); margin-top: 22px;
-}
-.merged-head ~ .wrap h2.rule { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
-
-/* contact + footer: one deep-navy block so it stays distinct from the navy above */
-.contact-body, .site-footer.contact-footer { background: var(--navy-deep); }
-.contact-body { padding-top: 88px; }
-.contact-body .merged-head { margin-bottom: 40px; }
-.section-navy .callbox, .section-navy .note { background: var(--navy-light); }
-.section-navy .feature.cta-tile { background: var(--navy-light); }
-
-/* =====================================================
-   Light grey sections mixed in with the blues
-   ===================================================== */
-:root { --grey: #f2f4f7; --ink-soft: #3d4757; --gold-text: #8a6a24; }
-.section-light { background: var(--grey); color: var(--ink); }
-.section-light h2, .section-light h3, .section-light h4 { color: var(--navy); }
-.section-light p, .section-light .section-intro p { color: var(--ink-soft); }
-.section-light .eyebrow { color: var(--gold-text); }
-.section-light .panel { background: #fff; box-shadow: 0 1px 2px rgba(16,40,72,.08); }
-.section-light .panel h3 { color: var(--navy); }
-.section-light .panel p { color: var(--ink-soft); }
-.section-light .btn-outline { color: var(--navy); border-color: var(--navy); }
-.section-light .btn-outline:hover { background: var(--navy); color: #fff; }
-/* navy cards keep their light text on grey */
-.section-light .solution h3 { color: #fff; }
-.section-light .solution p { color: #c7d2e3; }
-.panel.captive, .section-navy .panel.captive { background: var(--navy-deep); }
-
-/* =====================================================
-   Chicago picture behind Contact + footer
-   ===================================================== */
+/* ---------- Contact + footer ---------- */
 .city-end {
   background:
-    linear-gradient(rgba(10,26,49,.78), rgba(10,26,49,.9)),
+    linear-gradient(rgba(10,26,49,.86), rgba(10,26,49,.95)),
     var(--city) center / cover fixed;
   background-color: var(--navy-deep);
+  color: var(--on-dark);
 }
-.city-end .contact-body, .city-end .site-footer.contact-footer { background: transparent; }
-@media (max-width: 1024px), (hover: none) {
-  .city-end {
-    background:
-      linear-gradient(rgba(10,26,49,.78), rgba(10,26,49,.9)),
-      var(--city) center / cover scroll;
-    background-color: var(--navy-deep);
-  }
-}
-/* no thick line under the header */
-.site-header { border-bottom: 0; box-shadow: 0 1px 0 rgba(16,40,72,.08); }
-/* forced line breaks only on wider screens; phones wrap naturally */
-@media (max-width: 700px) { br.br-desk { display: none; } }
-.merged-head .section-title.no-rule::after { display: none; }
+.contact { padding: var(--section) 0 clamp(56px, 6vw, 80px); }
+.contact h2 { color: #fff; max-width: 24ch; }
+.contact .kicker { color: var(--gold-light); }
+.contact .kicker::before { background: var(--red); }
+.contact-grid { display: grid; grid-template-columns: .75fr 1.4fr 1.2fr; gap: 0; border-top: 1px solid var(--line-dark); margin-top: clamp(40px, 5vw, 64px); }
+.contact-item { padding: 36px 32px 8px 0; }
+.contact-item + .contact-item { padding-left: 32px; border-left: 1px solid var(--line-dark); }
+.contact-item svg { width: 28px; height: 28px; stroke: var(--gold-light); margin-bottom: 18px; }
+.contact-item .label { font-size: 1rem; font-weight: 600; color: var(--on-dark-muted); margin-bottom: 8px; }
+.contact-item a { font-family: var(--serif); font-size: clamp(1.3rem, 1.85vw, 1.6rem); line-height: 1.3; color: #fff; text-decoration: none; overflow-wrap: anywhere; }
+.contact-item a:hover { color: var(--gold-light); text-decoration: underline; }
 
-/* =====================================================
-   LARGER TEXT on computers and tablets.
-   Phones (600px wide and under) keep the normal size.
-   --body sets the size of all regular text.
-   ===================================================== */
-@media (min-width: 601px) {
-  :root { --body: 28px; }
-  body { font-size: var(--body); line-height: 1.6; }
-  .section-intro p, .hero .lead { font-size: var(--body); }
+.site-footer { border-top: 1px solid var(--line-dark); }
+.footer-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 48px; padding-bottom: 48px; flex-wrap: wrap; }
+.footer-brand img { height: 120px; width: auto; }
+.slogan { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2vw, 1.7rem); color: var(--gold-light); margin: 0; }
+.footer-bottom { border-top: 1px solid var(--line-dark); }
+.footer-bottom .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; font-size: .95rem; color: var(--on-dark-muted); }
+.footer-bottom a { color: var(--on-dark); text-decoration: none; }
+.footer-bottom a:hover { color: #fff; text-decoration: underline; }
 
-  /* small labels and links */
-  .eyebrow, .contact-body .contact-card .label { font-size: 1.25rem; letter-spacing: .1em; }
-  .solution .num { font-size: 1.25rem; }
-  .doc-tag { font-size: 1.1rem; }
-  .btn { font-size: 1.35rem; padding: 16px 30px; }
-  .text-link, .feature.cta-tile a { font-size: 1.4rem; }
-  .site-footer { font-size: 1.25rem; }
-  .footer-bottom .wrap { font-size: 1.15rem; }
-  .contact-card a, .contact-body .contact-card a { font-size: 1.7rem; }
-  .nav a { font-size: 1.15rem; }
-  .nav-toggle { font-size: 1.15rem; padding: 10px 16px; }
-
-  /* titles: bigger, and always clearly larger than the text */
-  h1, .hero h1 { font-size: clamp(2.8rem, 5vw, 4.3rem); }
-  .merged-head .section-title { font-size: clamp(2.7rem, 4.6vw, 3.9rem); }
-  h2, .merged-head ~ .wrap h2.rule { font-size: clamp(2.3rem, 3.6vw, 3.1rem); }
-  h3, .panel h3 { font-size: clamp(1.9rem, 2.4vw, 2.2rem); }
-  .feature h4 { font-size: 1.45rem; }
-
-  /* room for the bigger text */
-  .features { grid-template-columns: repeat(2, 1fr); }
-  .feature svg { width: 36px; height: 36px; }
-  .wrap { max-width: 1280px; }
-}
-@media (min-width: 1001px) { .contact-body .contact-grid { grid-template-columns: .8fr 1.2fr 1.3fr; } }
-
-/* menu switches to the Menu button sooner so the bigger words never crowd */
-@media (min-width: 601px) and (max-width: 1200px) {
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
   .nav-toggle { display: block; }
-  .nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); display: none; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); display: none; box-shadow: 0 20px 30px -20px rgba(10,26,49,.3); }
   .nav.open { display: block; }
-  .nav ul { flex-direction: column; align-items: stretch; padding: 8px 24px 20px; gap: 0; }
-  .nav a { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .nav .nav-cta a { margin: 14px 0 0; text-align: center; }
+  .nav ul { flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 24px; }
+  .nav a { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+  .nav a[aria-current="page"] { border-bottom-color: var(--line); color: var(--red); }
+  .nav .nav-cta a { margin: 18px 0 0; text-align: center; padding: 16px; }
+  .features { grid-template-columns: repeat(2, 1fr); }
 }
-/* tablets: a step down from desktop, sections stacked */
-@media (min-width: 601px) and (max-width: 1000px) {
-  :root { --body: 22px; }
-  .split, .cols-2, .pre65-grid, .pre65-intro, .solution-cards.two, .contact-grid { grid-template-columns: 1fr; }
-  .split.reverse > :first-child { order: 0; }
+@media (max-width: 1200px) { .timeline { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+  .head, .split, .split.flip, .paths, .components, .duo { grid-template-columns: minmax(0, 1fr); }
+  .split.flip > .photo { order: 2; }
+  .photo { margin-right: 18px; }
+  .photo img { aspect-ratio: 4 / 3; }
+  .captive ol { grid-template-columns: 1fr; gap: 20px; }
+  .doc { margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-item, .contact-item + .contact-item { padding: 28px 0 20px; border-left: 0; }
+  .contact-item + .contact-item { border-top: 1px solid var(--line-dark); }
+  .path { min-height: 0; }
 }
-/* Top title: exactly two lines on computers
-   ("Do You Really Want to Be in the" / "Group Retiree Health Insurance Business?") */
-@media (min-width: 1001px) {
-  .hero-copy { max-width: none; }
-  .hero .hero-title { font-size: clamp(2.4rem, 4.1vw, 4.1rem); }
-  .hero .hero-title span { display: block; white-space: nowrap; }
-  .hero .lead { max-width: 760px; }
+@media (max-width: 1024px), (hover: none) {
+  .hero-media { background-attachment: scroll; }
+  .city-end { background:
+    linear-gradient(rgba(10,26,49,.86), rgba(10,26,49,.95)),
+    var(--city) center / cover scroll; background-color: var(--navy-deep); }
 }
-@media (min-width: 1001px) { .hero .lead { max-width: 980px; } }
-/* footer logo sits directly on the navy (no white box) */
-.footer-brand img { background: none; padding: 0; border-radius: 0; height: 60px; }
-.footer-brand .slogan {
-  margin: 14px 0 0; max-width: none;
-  font-family: var(--serif); font-style: italic; color: var(--gold-light);
-  font-size: 1.1rem; letter-spacing: .01em;
-}
-@media (min-width: 601px) { .footer-brand .slogan { font-size: 1.45rem; } }
-/* footer logo stretches to the same width as the slogan under it */
-.footer-brand { display: inline-flex; flex-direction: column; width: max-content; max-width: 100%; }
-.footer-brand a { display: block; }
-.footer-brand img { width: 100%; height: auto; }
-/* footer logo back to its normal size */
-.footer-brand { display: block; width: auto; }
-.footer-brand img { width: auto; height: 60px; max-width: 100%; }
-
-/* bigger header logo (width follows the logo's own shape) */
-.brand img { height: 76px; width: auto; }
-.site-header .wrap { min-height: 100px; }
-section[id] { scroll-margin-top: 108px; }
 @media (max-width: 600px) {
-  .brand img { height: 56px; }
-  .site-header .wrap { min-height: 78px; }
-  section[id] { scroll-margin-top: 86px; }
+  .site-header .wrap { min-height: 76px; }
+  .brand img { height: 58px; }
+  .features { grid-template-columns: 1fr; }
+  .feature { min-height: 0; flex-direction: row; align-items: center; gap: 18px; padding: 22px 20px; }
+  .feature svg { margin: 0; padding: 0; width: 28px; height: 28px; flex: none; }
+  .feature.cta-tile { flex-direction: column; align-items: flex-start; gap: 0; }
+  .feature.cta-tile a { margin-top: 14px; }
+  .timeline { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .footer-brand img { height: 96px; }
+  br.br-desk { display: none; }
 }
-/* header logo fills the white bar */
-.site-header .wrap { min-height: 100px; }
-.brand img { height: 92px; width: auto; }
-@media (max-width: 600px) {
-  .site-header .wrap { min-height: 78px; }
-  .brand img { height: 70px; }
-}
-/* footer (contact) logo: white version, larger */
-.footer-brand img { height: 100px; width: auto; max-width: 100%; }
-@media (max-width: 600px) { .footer-brand img { height: 80px; } }
-/* contact (white) logo: double size */
-.footer-brand img { height: 200px; width: auto; max-width: 100%; }
-@media (max-width: 600px) { .footer-brand img { height: auto; width: 100%; max-width: 340px; } }
-/* header logo 95px tall (width follows its shape) */
-.brand img { height: 95px; width: auto; }
-.site-header .wrap { min-height: 103px; }
-@media (max-width: 600px) { .brand img { height: 70px; } .site-header .wrap { min-height: 78px; } }
-
-/* white logo centered over the slogan */
-.footer-brand { display: inline-flex; flex-direction: column; align-items: center; text-align: center; width: max-content; max-width: 100%; }
-.footer-brand .slogan { text-align: center; }
-/* footer: just the logo + slogan (page links removed) */
-.footer-main.footer-two { grid-template-columns: 1fr; }
-/* header logo 98px, nearly touching the top and bottom of the white bar */
-@media (min-width: 601px) {
-  .brand img { height: 98px; width: auto; }
-  .site-header .wrap { min-height: 102px; }
-}
-
+section[id] { scroll-margin-top: 100px; }
+@media (max-width: 600px) { section[id] { scroll-margin-top: 76px; } }
 </style>
 </head>
 <body id="top">
@@ -782,11 +416,14 @@ section[id] { scroll-margin-top: 108px; }
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#home"><img src="images/logo.png" alt="National Seniors Coalition, Inc. — Retiree Medical Solutions" width="135" height="56"></a>
+    <a class="brand" href="#home"><img src="images/logo.png" alt="National Seniors Coalition, Inc. — Retiree Medical Solutions" width="152" height="76"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="#home">Home</a></li><li><a href="#why-choose-us">Why Choose Us</a></li><li><a href="#about">About Us</a></li><li><a href="#individual-plans">Individual Plans</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#why-choose-us">Why Choose Us</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#individual-plans">Individual Plans</a></li>
         <li class="nav-cta"><a href="#contact">Contact Us</a></li>
       </ul>
     </nav>
@@ -800,119 +437,122 @@ section[id] { scroll-margin-top: 108px; }
   <div class="hero-media" style="background-image:url('https://images.pexels.com/photos/15629500/pexels-photo-15629500.jpeg?auto=compress&cs=tinysrgb&w=2000')" role="img" aria-label="Aerial view of downtown Chicago"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Employers, Municipalities, and Unions:</span>
-      <h1 class="hero-title"><span>Do You Really Want to Be in the</span> <span>Group Retiree Health Insurance Business?</span></h1>
-      <p class="lead">Transfer your Group Sponsorship Role to an NSC Sponsored Trust</p>
-      <div class="hero-actions">
+      <p class="kicker">Employers, Municipalities, and Unions:</p>
+      <h1><span>Do You Really Want to Be in the</span> <span>Group Retiree Health Insurance Business?</span></h1>
+      <p class="hero-sub">Transfer your Group Sponsorship Role to an NSC Sponsored Trust and take the retiree medical liability off your balance sheet.</p>
+      <div class="actions">
         <a class="btn btn-gold" href="#contact">Contact Us</a>
-        <a class="btn btn-outline" href="#solutions">NSC Retiree Medical Solutions</a>
+        <a class="btn btn-ghost" href="#solutions">NSC Retiree Medical Solutions</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-navy">
+<section class="section bg-white problem">
   <div class="wrap split">
-    <div class="split-media"><img src="https://images.pexels.com/photos/8972259/pexels-photo-8972259.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Retired couple walking together" loading="lazy"></div>
     <div>
-      <h2 class="rule">Curing Group Retiree<br class="br-desk"> Health Insurance Woes</h2>
-      <p>Many of the nation&rsquo;s largest employers are buckling under the strain of carrying the future liability of health expenses of a retired workforce. Some may even face bankruptcy as a result of escalating medical expenses.</p>
-      <p>National Seniors Coalition (NSC) and its trusted partners pioneered group medical retiree solutions for pre and post-retirement participants to help our clients save money and manage risk while lifting the burden of retiree health care plan administration off their shoulders.</p>
-      <a class="btn btn-gold" href="#contact">Contact Us</a>
+      <h2>Curing Group Retiree Health Insurance Woes</h2>
+      <p class="lead">Many of the nation&rsquo;s largest employers are buckling under the strain of carrying the future liability of health expenses of a retired workforce. Some may even face bankruptcy as a result of escalating medical expenses.</p>
+      <p style="color:var(--muted)">National Seniors Coalition (NSC) and its trusted partners pioneered group medical retiree solutions for pre and post-retirement participants to help our clients save money and manage risk while lifting the burden of retiree health care plan administration off their shoulders.</p>
+      <div class="actions"><a class="btn btn-navy" href="#contact">Contact Us</a></div>
     </div>
+    <figure class="photo" style="margin:0"><img src="https://images.pexels.com/photos/8972259/pexels-photo-8972259.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Retired couple walking together" loading="lazy"></figure>
   </div>
 </section>
 
-<section class="section section-light" id="solutions">
+<section class="section bg-navy" id="solutions">
   <div class="wrap">
-    <div class="section-intro">
-      <h2 class="rule">NSC Retiree Medical Solutions</h2>
+    <div class="head">
+      <h2>NSC Retiree Medical Solutions</h2>
       <p>National Seniors Coalition (NSC) offers employers the opportunity to transition out of the retiree medical business, partially or completely, while still honoring their retiree medical commitment on a group basis via an NSC Sponsored Trust or Voluntary Employees&rsquo; Beneficiary Association (VEBA).</p>
     </div>
-    <div class="solution-cards two">
-      <article class="solution">
-        <div class="num">Pre-65</div>
+    <div class="paths">
+      <article class="path">
+        <div class="tag">Pre-65</div>
         <h3>Pre-65 Retiree Solution</h3>
         <p>Allows you to exit the group sponsorship role while maintaining a group medical plan from an A-rated, size XV insurance carrier partner.</p>
-        <a class="text-link" href="#pre-65">Find Out More</a>
+        <a class="go" href="#pre-65">Find Out More</a>
       </article>
-      <article class="solution">
-        <div class="num">Post-65</div>
+      <article class="path">
+        <div class="tag">Post-65</div>
         <h3>Post-65 Retiree Solution</h3>
         <p>Flexible, fully insured group indemnity plans that supplement Medicare and offer access to any provider or hospital that accepts Medicare.</p>
-        <a class="text-link" href="#post-65">Find Out More</a>
+        <a class="go" href="#post-65">Find Out More</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="pre-65">
+<section class="section bg-white" id="pre-65">
   <div class="wrap">
-    <div class="pre65-intro">
+    <div class="split pre-intro">
       <div>
-        <span class="eyebrow">Pre-65 Retiree Medical Solution</span>
-        <h2 class="rule">Create a Medical Coverage Plan for Your Retirees</h2>
-        <p>National Seniors Coalition (NSC) has built a captive solution that allows employers, municipalities, and unions to exit the group sponsorship role while still maintaining a group benefits plan for their Pre-65 Retirees. We believe this is a more economically efficient strategy compared to staying self-funded with a traditional TPA/PPO network or using an Individual Private Exchange. Key components of this offering include:</p>
+        <p class="kicker">Pre-65 Retiree Medical Solution</p>
+        <h2>Create a Medical Coverage Plan for Your Retirees</h2>
+        <p style="color:var(--muted)">National Seniors Coalition (NSC) has built a captive solution that allows employers, municipalities, and unions to exit the group sponsorship role while still maintaining a group benefits plan for their Pre-65 Retirees. We believe this is a more economically efficient strategy compared to staying self-funded with a traditional TPA/PPO network or using an Individual Private Exchange. Key components of this offering include:</p>
       </div>
-      <img src="https://images.pexels.com/photos/1595385/pexels-photo-1595385.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" loading="lazy">
+      <figure class="photo wide" style="margin:0"><img src="https://images.pexels.com/photos/1595385/pexels-photo-1595385.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" loading="lazy"></figure>
     </div>
-    <div class="pre65-grid">
-      <div class="panel">
-        <p>Employers have the choice to remain the ERISA Plan Sponsor or transfer the plan sponsorship role to an NSC Sponsored Trust.</p>
-        <ul>
-          <li>NSC Sponsored Trust Model was created in 2008 and is being utilized by employers today for their Post-65 Retirees.</li>
+
+
+    <div class="components">
+      <div class="component">
+        <h3>Employers have the choice to remain the ERISA Plan Sponsor or transfer the plan sponsorship role to an NSC Sponsored Trust.</h3>
+        <ul class="ticks">
+          <li>NSC Sponsored Trust Model was created in 2008 and is being utilized by employers today for their Post&#8209;65 Retirees.</li>
           <li>Flexible funding options based on each employer&rsquo;s unique needs.</li>
         </ul>
       </div>
-      <div class="panel">
-        <p>Each employer receives a stop-loss policy for their Pre-65 Retiree Medical Plans from either Nationwide Insurance Company or American National Insurance Company.</p>
-        <ul><li>Both are A-rated, size XV insurance carrier partners.</li></ul>
+      <div class="component">
+        <h3>Each employer receives a stop-loss policy for their Pre-65 Retiree Medical Plans from either Nationwide Insurance Company or American National Insurance Company.</h3>
+        <ul class="ticks"><li>Both are A-rated, size XV insurance carrier partners.</li></ul>
       </div>
-      <div class="panel">
-        <p>Pre-65 retiree costs benchmarked off of Medicare.</p>
-        <ul>
-          <li>Targeting 140-150% reimbursement for facilities and 120-130% reimbursement for physicians.</li>
+      <div class="component">
+        <h3>Pre-65 retiree costs benchmarked off of Medicare.</h3>
+        <ul class="ticks">
+          <li>Targeting 140&ndash;150% reimbursement for facilities and 120&ndash;130% reimbursement for physicians.</li>
           <li>Leveraging an Open-Platform Model to include your current TPA and a choice of Reference Based Pricing (RBP) Vendors.</li>
-          <li>Estimated claims costs will be approximately 20-25% lower than any commercial PPO network arrangement.</li>
+          <li>Estimated claims costs will be approximately 20&ndash;25% lower than any commercial PPO network arrangement.</li>
           <li>Can customize or duplicate current benefit plans to avoid disruption.</li>
           <li>No networks so members can choose any doctor or hospital.</li>
         </ul>
       </div>
-      <div class="panel">
-        <p>Same self-funding principles apply:</p>
-        <ul>
+      <div class="component">
+        <h3>Same self-funding principles apply:</h3>
+        <ul class="ticks">
           <li>Benefits of paying claims at cost, with no markup, below stop-loss deductibles.</li>
           <li>Transfer catastrophic risk via a stop-loss policy to either Nationwide Insurance Company or American National Insurance Company.</li>
           <li>Ability to cross state lines and avoid many of the ACA regulations.</li>
         </ul>
       </div>
-      <div class="panel captive">
-        <p>Plus the benefits of a group captive&hellip;</p>
-        <ul>
-          <li>Allow participating employers to share in captive&rsquo;s underwriting gains.</li>
-          <li>Unlocks a significant portion of stop-loss premiums and converts them into a variable expense.</li>
-          <li>Pooling in the captive layer rewards participants in good years and protects participants in bad years.</li>
-        </ul>
-      </div>
+    </div>
+
+    <div class="captive">
+      <h3>Plus the benefits of a group captive&hellip;</h3>
+      <ol>
+        <li>Allow participating employers to share in captive&rsquo;s underwriting gains.</li>
+        <li>Unlocks a significant portion of stop-loss premiums and converts them into a variable expense.</li>
+        <li>Pooling in the captive layer rewards participants in good years and protects participants in bad years.</li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="section section-light" id="post-65">
+<section class="section bg-mist" id="post-65">
   <div class="wrap split">
     <div>
-      <span class="eyebrow">Post-65 Retiree Solution</span>
-      <h2 class="rule">Enhanced Group Retiree Health Insurance Plans</h2>
-      <p>Flexible, fully insured group indemnity plans that supplement Medicare and offer access to any provider or hospital that accepts Medicare.</p>
-      <p>Download the plan fact sheet for eligibility, funding options, underwriting guidelines, and standard and optional benefit provisions.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="docs/post-65-retiree-plans.pdf" target="_blank" rel="noopener">View Plan Details (PDF)</a>
-        <a class="btn btn-outline" href="docs/post-65-retiree-plans.pdf" download>Download</a>
+      <p class="kicker">Post-65 Retiree Solution</p>
+      <h2>Enhanced Group Retiree Health Insurance Plans</h2>
+      <p class="lead">Flexible, fully insured group indemnity plans that supplement Medicare and offer access to any provider or hospital that accepts Medicare.</p>
+      <p style="color:var(--muted)">Download the plan fact sheet for eligibility, funding options, underwriting guidelines, and standard and optional benefit provisions.</p>
+      <div class="actions">
+        <a class="btn btn-navy" href="docs/post-65-retiree-plans.pdf" target="_blank" rel="noopener">View Plan Details (PDF)</a>
+        <a class="btn btn-line" href="docs/post-65-retiree-plans.pdf" download>Download</a>
       </div>
     </div>
-    <a class="doc-preview" href="docs/post-65-retiree-plans.pdf" target="_blank" rel="noopener" aria-label="Open the Post-65 plan fact sheet (PDF)">
+    <a class="doc" href="docs/post-65-retiree-plans.pdf" target="_blank" rel="noopener" aria-label="Open the Post-65 plan fact sheet (PDF)">
       <img src="images/post-65-preview.jpg" alt="First page of the Enhanced Group Retiree Health Insurance Plans fact sheet" loading="lazy">
-      <span class="doc-tag">PDF &middot; 2 pages</span>
+      <span class="doc-foot">Plan fact sheet <small>PDF, 2 pages</small></span>
     </a>
   </div>
 </section>
@@ -920,18 +560,32 @@ section[id] { scroll-margin-top: 108px; }
 
 <!-- ======================= WHY CHOOSE US ======================= -->
 <section id="why-choose-us">
-  <div class="section section-navy">
-    <div class="wrap merged-head">
-      <span class="eyebrow">Why Choose Us</span>
-      <h2 class="section-title">Leave Your Retiree&rsquo;s Medical Insurance Program to Us</h2>
-    </div>
+  <div class="section bg-deep">
     <div class="wrap">
-      <div class="features"><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h4>Range of alternative plans</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><h4>Flexible funding options</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h4>No disruption to benefits</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg><h4>Enhanced pharmacy benefits</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><h4>Customized solutions</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h4>Trusted industry partners</h4></div><div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><h4>Personal customer support</h4></div><div class="feature cta-tile"><h4>Talk with us</h4><a href="#contact">Contact Us &rarr;</a></div></div>
+      <div class="head solo">
+        <div>
+          <p class="kicker">Why Choose Us</p>
+          <h2>Leave Your Retirees&rsquo; Medical Insurance Program to Us</h2>
+        </div>
+      </div>
+      <div class="features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h4>Range of alternative plans</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><h4>Flexible funding options</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h4>No disruption to benefits</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg><h4>Enhanced pharmacy benefits</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><h4>Customized solutions</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h4>Trusted industry partners</h4></div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><h4>Personal customer support</h4></div>
+        <div class="feature cta-tile"><h4>Talk with us</h4><a href="#contact">Contact Us</a></div>
+      </div>
     </div>
-    <div class="wrap split subhead">
+  </div>
+
+  <div class="section bg-white benefits">
+    <div class="wrap split">
       <div>
-        <h2 class="rule">Benefits</h2>
-        <p>National Seniors Coalition (NSC) and its business partners have pioneered group retiree medical solutions for Pre and Post-65 Retirees. Our proprietary model allows us to sponsor a group medical plan via an NSC Sponsored Trust and/or a Voluntary Employees&rsquo; Beneficiary Association (VEBA), saving you money while relieving you of burdensome plan administration.</p>
+        <h2>Benefits</h2>
+        <p class="lead">National Seniors Coalition (NSC) and its business partners have pioneered group retiree medical solutions for Pre and Post-65 Retirees. Our proprietary model allows us to sponsor a group medical plan via an NSC Sponsored Trust and/or a Voluntary Employees&rsquo; Beneficiary Association (VEBA), saving you money while relieving you of burdensome plan administration.</p>
         <h3>Our customers choose to work with NSC for the following reasons:</h3>
         <ul class="checklist">
           <li>Range of alternative retiree health insurance plans and flexible funding options</li>
@@ -943,31 +597,33 @@ section[id] { scroll-margin-top: 108px; }
           <li>Customer support through timely, effective, and personal service</li>
         </ul>
       </div>
-      <div class="split-media tall"><img src="https://images.pexels.com/photos/20127701/pexels-photo-20127701.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Retired couple in a park" loading="lazy"></div>
+      <figure class="photo" style="margin:0"><img src="https://images.pexels.com/photos/20127701/pexels-photo-20127701.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Retired couple in a park" loading="lazy"></figure>
     </div>
   </div>
-  <div class="section section-light">
-    <div class="wrap cols-2">
-      <div class="panel">
+
+  <div class="section bg-mist">
+    <div class="wrap duo">
+      <div>
         <h3>Benefits for Employers</h3>
         <p>National Seniors Coalition enables businesses, municipalities, and unions to exit the retiree medical business while still offering a group plan.</p>
         <p>How does this work? Under our plans, the employer has no relationship or obligation to the trust, carrier, policy, or cost of coverage. The trust or VEBA is the applicant and policyholder and directly communicates with the carrier, arranges for the plan&rsquo;s administration, coordinates the collection and payment of premiums from retirees, and performs all other aspects of the plan.</p>
         <p>NSC can accommodate contributions toward the cost of coverage (either on a current or pre-funded basis) or other involvement from the employer. Flexibility is a key element in plan design and ease of transition.</p>
       </div>
-      <div class="panel">
+      <div>
         <h3>Benefits for Retirees</h3>
         <p>Retirees are given the choice of a group plan with their current outline of benefits or individual plan options. A better prescription benefit design is also advantageous to participants. VEBA status for the retiree group permits a tax-free vehicle for participant contributions.</p>
       </div>
     </div>
   </div>
-  <div class="section">
-    <div class="wrap cols-2">
+
+  <div class="section bg-navy">
+    <div class="wrap duo on-dark">
       <div>
-        <h2 class="rule">Who We Serve</h2>
+        <h2>Who We Serve</h2>
         <p>Our products are designed for employers, union groups, and municipalities that currently self-fund their employee benefit plans and are struggling to balance retiree health commitments and costs. National Seniors Coalition aims to get our customers out of the retiree medical business while they continue to offer their retirees health insurance plans with the same levels of quality and access to care to which they are accustomed.</p>
       </div>
       <div>
-        <h2 class="rule">Why We Serve</h2>
+        <h2>Why We Serve</h2>
         <p>The cost of health care is increasing every year, and unfunded retiree health care liabilities are growing rapidly. Simply cutting health care benefits is not a viable option because of pension rules. That&rsquo;s why companies, unions, and government entities are actively seeking alternatives like those offered by National Seniors Coalition. We provide a range of options for providing effective health care coverage to pre and post-65 retirees, so you can offer them more choices while reining in your costs.</p>
       </div>
     </div>
@@ -976,91 +632,96 @@ section[id] { scroll-margin-top: 108px; }
 
 <!-- ======================= ABOUT US ======================= -->
 <section id="about">
-  <div class="section section-light">
-    <div class="wrap merged-head">
-      <span class="eyebrow">About Us</span>
-      <h2 class="section-title">Your Trusted Partner for Retiree Medical Solutions</h2>
-    </div>
-    <div class="wrap split">
-      <div>
-        <p>National Seniors Coalition (NSC) enables private and public employers to transition/exit the group sponsorship role with an off-balance sheet transaction. Our clients want to honor their commitment to their loyal retirees but simply cannot afford to carry the obligation on their books.</p>
-        <p>NSC offers employers a customized solution that releases them from this future liability while still honoring their commitments. We work with businesses, unions, and municipalities with retiree medical insurance problems. Our services enable employers to get out of the business of arranging and administering a retiree medical plan by outsourcing that obligation to a program established by NSC.</p>
+  <div class="section bg-white">
+    <div class="wrap">
+      <div class="split about-head">
+        <div>
+          <p class="kicker">About Us</p>
+          <h2>Your Trusted Partner for Retiree Medical Solutions</h2>
+          <p class="lead">National Seniors Coalition (NSC) enables private and public employers to transition/exit the group sponsorship role with an off-balance sheet transaction. Our clients want to honor their commitment to their loyal retirees but simply cannot afford to carry the obligation on their books.</p>
+          <p style="color:var(--muted)">NSC offers employers a customized solution that releases them from this future liability while still honoring their commitments. We work with businesses, unions, and municipalities with retiree medical insurance problems. Our services enable employers to get out of the business of arranging and administering a retiree medical plan by outsourcing that obligation to a program established by NSC.</p>
+        </div>
+        <figure class="photo wide" style="margin:0"><img src="https://images.pexels.com/photos/3184315/pexels-photo-3184315.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Team meeting around a table" loading="lazy"></figure>
       </div>
-      <div class="split-media"><img src="https://images.pexels.com/photos/3184315/pexels-photo-3184315.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Team meeting around a table" loading="lazy"></div>
     </div>
-    <div class="wrap split reverse subhead">
-      <div>
-        <h2 class="rule">Our President</h2>
-        <p>Bradley S. Hill has over four decades of experience in the medical insurance, investment, and securities industries. He launched his career in 1980 at Merrill Lynch, joining the Chicago Board of Options Exchange in 1984 as a Market Maker. Mr. Hill founded and has managed Health Quote, Inc. since 1988. In 1996, he founded National Seniors Coalition to offer long-term solutions to employers, unions, and municipalities struggling to balance retiree health commitments and costs.</p>
-      </div>
+  </div>
+  <div class="section bg-mist">
+    <div class="wrap split flip">
       <!-- Replace with a photo of Brad, e.g. images/brad-hill.jpg -->
-      <div class="split-media"><img src="https://images.pexels.com/photos/6949476/pexels-photo-6949476.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Bradley S. Hill" loading="lazy"></div>
+      <figure class="photo" style="margin:0">
+        <img src="https://images.pexels.com/photos/6949476/pexels-photo-6949476.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Bradley S. Hill" loading="lazy">
+        <figcaption>Bradley S. Hill, President</figcaption>
+      </figure>
+      <div>
+        <h2>Our President</h2>
+        <p>Bradley S. Hill has over four decades of experience in the medical insurance, investment, and securities industries. He launched his career in 1980 at Merrill Lynch, joining the Chicago Board of Options Exchange in 1984 as a Market Maker. Mr. Hill founded and has managed Health Quote, Inc. since 1988. In 1996, he founded National Seniors Coalition to offer long-term solutions to employers, unions, and municipalities struggling to balance retiree health commitments and costs.</p>
+        <ol class="timeline" aria-label="Career milestones">
+          <li><strong>1980</strong>Merrill Lynch</li>
+          <li><strong>1984</strong>Chicago Board of Options Exchange, Market Maker</li>
+          <li><strong>1988</strong>Founded Health Quote, Inc.</li>
+          <li><strong>1996</strong>Founded National Seniors Coalition</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ======================= INDIVIDUAL PLANS ======================= -->
 <section id="individual-plans">
-  <div class="section section-navy">
-    <div class="wrap merged-head">
-      <span class="eyebrow">Individual Plans</span>
-      <h2 class="section-title">Retirees can choose their own Individual Medical Plan</h2>
-    </div>
-    <div class="wrap split">
-      <div>
-        <p>Find the right Medicare coverage for you with National Seniors Coalition. Get started with these first steps.</p>
-        <div class="note">Make sure you are enrolled in Medicare Part A and Part B - Medicare Part A covers various types of hospital services and procedures, and Medicare Part B covers medical needs and physician services. You must have Medicare Part A and B before you can move forward with additional Medicare coverage.</div>
+  <div class="section bg-navy">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="kicker">Individual Plans</p>
+          <h2>Retirees can choose their own Individual Medical Plan</h2>
+          <p class="lead">Find the right Medicare coverage for you with National Seniors Coalition. Get started with these first steps.</p>
+          <div class="note">Make sure you are enrolled in Medicare Part A and Part B &mdash; Medicare Part A covers various types of hospital services and procedures, and Medicare Part B covers medical needs and physician services. You must have Medicare Part A and B before you can move forward with additional Medicare coverage.</div>
+        </div>
+        <div class="callbox">
+          <h3>Would you like coverage for:</h3>
+          <ul>
+            <li>Dental Care?</li>
+            <li>Vision Exams?</li>
+            <li>Hearing Aids?</li>
+            <li>Would you have an interest in $0 Premium Plans?</li>
+          </ul>
+          <p>Contact us to get started.</p>
+          <a class="btn btn-gold" href="#contact">Contact Us</a>
+        </div>
       </div>
-      <div class="callbox">
-        <h3>Would you like coverage for:</h3>
-        <ul>
-          <li>Dental Care?</li>
-          <li>Vision Exams?</li>
-          <li>Hearing Aids?</li>
-          <li>Would you have an interest in $0 Premium Plans?</li>
-        </ul>
-        <p>Contact us to get started.</p>
-        <a class="btn btn-gold" href="#contact">Contact Us</a>
+
+      <div class="split flip subsection">
+        <figure class="photo wide" style="margin:0"><img src="https://images.pexels.com/photos/8413410/pexels-photo-8413410.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Senior patient speaking with his doctor" loading="lazy"></figure>
+        <div>
+          <h2>How It Works</h2>
+          <p>We will begin with a few questions for you to answer. Our team will analyze the information you provide and find the right options for you. You will be able to compare our recommendations, share the plans as needed, and save them until you are ready to buy. National Seniors Coalition offers a national scope with a local presence.</p>
+          <div class="actions"><a class="btn btn-gold" href="#contact">Get Started</a></div>
+        </div>
       </div>
-    </div>
-    <div class="wrap split reverse subhead">
-      <div>
-        <h2 class="rule">How It Works</h2>
-        <p>We will begin with a few questions for you to answer. Our team will analyze the information you provide and find the right options for you. You will be able to compare our recommendations, share the plans as needed, and save them until you are ready to buy. National Seniors Coalition offers a national scope with a local presence.</p>
-        <a class="btn btn-primary" href="#contact">Get Started</a>
-      </div>
-      <div class="split-media"><img src="https://images.pexels.com/photos/8413410/pexels-photo-8413410.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Senior patient speaking with his doctor" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= CONTACT US ======================= -->
 </main>
 
+<!-- ======================= CONTACT US ======================= -->
 <div class="city-end" style="--city:url('https://images.pexels.com/photos/15629500/pexels-photo-15629500.jpeg?auto=compress&cs=tinysrgb&w=2000')">
-<section id="contact" class="contact-block">
-  <div class="contact-body">
-    <div class="wrap merged-head">
-      <span class="eyebrow">Contact Us</span>
-      <h2 class="section-title no-rule">Get In Touch With<br class="br-desk"> National Seniors Coalition</h2>
-    </div>
-    <div class="wrap">
-      <div class="contact-grid">
-        <div class="contact-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div class="label">Phone</div><a href="tel:+13126424520">(312) 642-4520</a></div>
-        <div class="contact-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div class="label">Email</div><a href="mailto:brad.hill@nationalseniors.com">brad.hill@nationalseniors.com</a></div>
-        <div class="contact-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="label">Office</div><a href="https://goo.gl/maps/1wMrxzy8wppS5TFh9" target="_blank" rel="noopener">444 W. Lake Street, Suite 1700<br>Chicago, IL 60606</a></div>
-      </div>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="kicker">Contact Us</p>
+    <h2>Get In Touch With<br class="br-desk"> National Seniors Coalition</h2>
+    <div class="contact-grid">
+      <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div class="label">Phone</div><a href="tel:+13126424520">(312) 642-4520</a></div>
+      <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div class="label">Email</div><a href="mailto:brad.hill@nationalseniors.com">brad.hill@nationalseniors.com</a></div>
+      <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="label">Office</div><a href="https://goo.gl/maps/1wMrxzy8wppS5TFh9" target="_blank" rel="noopener">444 W. Lake Street, Suite 1700<br>Chicago, IL 60606</a></div>
     </div>
   </div>
 </section>
 
-
-<footer class="site-footer contact-footer">
-  <div class="wrap footer-main footer-two">
-    <div class="footer-brand">
-      <a href="#home"><img src="images/logo-white.png" alt="National Seniors Coalition, Inc."></a>
-      <p class="slogan">"National in Scope with a Local Presence"</p>
-    </div>
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <a class="footer-brand" href="#home"><img src="images/logo-white.png" alt="National Seniors Coalition, Inc."></a>
+    <p class="slogan">National in Scope with a Local Presence</p>
   </div>
   <div class="footer-bottom">
     <div class="wrap">
@@ -1086,7 +747,6 @@ document.addEventListener("DOMContentLoaded", function () {
     toggle.textContent = open ? "Close" : "Menu";
   });
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
-
 
   // Underline the menu item for the section on screen
   var links = {};
